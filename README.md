@@ -12,9 +12,18 @@ Automatic PDF compression when files are placed in a "hot folder". A zero-touch 
 
 ## Installation
 
-### Quick Install
+### One-Line Install (Recommended)
+
+Copy and paste this command into your Terminal:
 
 ```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/OneLifer/pdf-compress-macos/main/install.sh)
+```
+
+### Alternative: Clone and Install
+
+```bash
+git clone https://github.com/OneLifer/pdf-compress-macos.git
 cd pdf-compress-macos
 chmod +x install.sh
 ./install.sh
@@ -27,15 +36,15 @@ chmod +x install.sh
 brew install ghostscript fswatch
 ```
 
-2. Copy the script:
+2. Download and copy the script:
 ```bash
-cp compress-pdf.sh /usr/local/bin/
+curl -fsSL https://raw.githubusercontent.com/OneLifer/pdf-compress-macos/main/compress-pdf.sh -o /usr/local/bin/compress-pdf.sh
 chmod +x /usr/local/bin/compress-pdf.sh
 ```
 
-3. Install autostart:
+3. Download and install autostart:
 ```bash
-cp com.user.pdfcompressor.plist ~/Library/LaunchAgents/
+curl -fsSL https://raw.githubusercontent.com/OneLifer/pdf-compress-macos/main/com.user.pdfcompressor.plist -o ~/Library/LaunchAgents/com.user.pdfcompressor.plist
 launchctl load ~/Library/LaunchAgents/com.user.pdfcompressor.plist
 ```
 

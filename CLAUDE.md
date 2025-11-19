@@ -47,17 +47,26 @@ The script uses a dual-mode monitoring approach:
 ## Common Commands
 
 ### Installation
+
+**One-line install (recommended):**
 ```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/OneLifer/pdf-compress-macos/main/install.sh)
+```
+
+**Clone and install:**
+```bash
+git clone https://github.com/OneLifer/pdf-compress-macos.git
+cd pdf-compress-macos
 chmod +x install.sh
 ./install.sh
 ```
 
-### Manual Installation (if install.sh fails)
+**Manual installation (if automated install fails):**
 ```bash
 brew install ghostscript fswatch
-cp compress-pdf.sh /usr/local/bin/
+curl -fsSL https://raw.githubusercontent.com/OneLifer/pdf-compress-macos/main/compress-pdf.sh -o /usr/local/bin/compress-pdf.sh
 chmod +x /usr/local/bin/compress-pdf.sh
-cp com.user.pdfcompressor.plist ~/Library/LaunchAgents/
+curl -fsSL https://raw.githubusercontent.com/OneLifer/pdf-compress-macos/main/com.user.pdfcompressor.plist -o ~/Library/LaunchAgents/com.user.pdfcompressor.plist
 launchctl load ~/Library/LaunchAgents/com.user.pdfcompressor.plist
 ```
 
