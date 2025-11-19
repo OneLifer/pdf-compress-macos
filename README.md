@@ -1,101 +1,101 @@
 # PDF Compression Service for macOS
 
-Автоматическое сжатие PDF файлов при помещении в "горячую папку". Zero-touch решение для подготовки PDF к отправке по email.
+Automatic PDF compression when files are placed in a "hot folder". A zero-touch solution for preparing PDFs for email delivery.
 
-## Как это работает
+## How It Works
 
-1. **Помещаете PDF** в папку `~/Desktop/PDF-Input`
-2. **Автоматически сжимается** (обычно 50-80% уменьшение размера)
-3. **Результат появляется** в `~/Desktop/PDF-Output` с суффиксом `_compressed`
-4. **Оригинал удаляется** автоматически
-5. **macOS уведомление** показывает результат сжатия
+1. **Drop PDF** into `~/Desktop/PDF-Input` folder
+2. **Automatically compressed** (typically 50-80% size reduction)
+3. **Result appears** in `~/Desktop/PDF-Output` with `_compressed` suffix
+4. **Original is deleted** automatically
+5. **macOS notification** shows compression results
 
-## Установка
+## Installation
 
-### Быстрая установка
+### Quick Install
 
 ```bash
-cd pdf-compress-mac
+cd pdf-compress-macos
 chmod +x install.sh
 ./install.sh
 ```
 
-### Ручная установка
+### Manual Installation
 
-1. Установите зависимости:
+1. Install dependencies:
 ```bash
 brew install ghostscript fswatch
 ```
 
-2. Скопируйте скрипт:
+2. Copy the script:
 ```bash
 cp compress-pdf.sh /usr/local/bin/
 chmod +x /usr/local/bin/compress-pdf.sh
 ```
 
-3. Установите автозапуск:
+3. Install autostart:
 ```bash
 cp com.user.pdfcompressor.plist ~/Library/LaunchAgents/
 launchctl load ~/Library/LaunchAgents/com.user.pdfcompressor.plist
 ```
 
-## Настройка качества сжатия
+## Compression Quality Settings
 
-Откройте `/usr/local/bin/compress-pdf.sh` и измените переменную `QUALITY`:
+Open `/usr/local/bin/compress-pdf.sh` and change the `QUALITY` variable:
 
-| Значение | DPI | Использование |
-|----------|-----|---------------|
-| `screen` | 72 | Минимальный размер, для просмотра на экране |
-| `ebook` | 150 | **По умолчанию** - баланс качества и размера для email |
-| `printer` | 300 | Для печати |
-| `prepress` | 300 | Максимальное качество с сохранением цветов |
+| Value | DPI | Use Case |
+|-------|-----|----------|
+| `screen` | 72 | Minimum size, for screen viewing |
+| `ebook` | 150 | **Default** - balanced quality and size for email |
+| `printer` | 300 | For printing |
+| `prepress` | 300 | Maximum quality with color preservation |
 
-## Управление сервисом
+## Service Management
 
-**Остановить:**
+**Stop:**
 ```bash
 launchctl unload ~/Library/LaunchAgents/com.user.pdfcompressor.plist
 ```
 
-**Запустить:**
+**Start:**
 ```bash
 launchctl load ~/Library/LaunchAgents/com.user.pdfcompressor.plist
 ```
 
-**Перезапустить:**
+**Restart:**
 ```bash
 launchctl unload ~/Library/LaunchAgents/com.user.pdfcompressor.plist
 launchctl load ~/Library/LaunchAgents/com.user.pdfcompressor.plist
 ```
 
-**Проверить статус:**
+**Check status:**
 ```bash
 launchctl list | grep pdfcompressor
 ```
 
-## Логи
+## Logs
 
-Все операции логируются в `~/Desktop/PDF-Output/compression.log`
+All operations are logged to `~/Desktop/PDF-Output/compression.log`
 
-Формат лога:
+Log format:
 ```
 2024-01-15 14:30:22 - Processing: presentation.pdf (45.32MB)
 2024-01-15 14:30:28 - Success: presentation.pdf -> 8.45MB (81% reduction)
 2024-01-15 14:30:28 - Deleted original: presentation.pdf
 ```
 
-## Изменение папок
+## Changing Folders
 
-Для изменения расположения папок, отредактируйте переменные в начале `/usr/local/bin/compress-pdf.sh`:
+To change folder locations, edit the variables at the beginning of `/usr/local/bin/compress-pdf.sh`:
 
 ```bash
 INPUT_DIR="$HOME/Desktop/PDF-Input"
 OUTPUT_DIR="$HOME/Desktop/PDF-Output"
 ```
 
-После изменения перезапустите сервис.
+After making changes, restart the service.
 
-## Удаление
+## Uninstallation
 
 ```bash
 launchctl unload ~/Library/LaunchAgents/com.user.pdfcompressor.plist
@@ -103,37 +103,37 @@ rm ~/Library/LaunchAgents/com.user.pdfcompressor.plist
 rm /usr/local/bin/compress-pdf.sh
 ```
 
-При желании удалите папки:
+Optionally remove the folders:
 ```bash
 rm -rf ~/Desktop/PDF-Input ~/Desktop/PDF-Output
 ```
 
-## Устранение неполадок
+## Troubleshooting
 
-**Сервис не запускается:**
+**Service won't start:**
 ```bash
-# Проверьте ошибки
+# Check for errors
 cat /tmp/pdfcompressor.err
 ```
 
-**Ghostscript не найден:**
+**Ghostscript not found:**
 ```bash
 brew install ghostscript
 ```
 
-**fswatch не найден (используется polling):**
+**fswatch not found (polling mode used):**
 ```bash
 brew install fswatch
-# Перезапустите сервис
+# Restart the service
 ```
 
-**Файлы не обрабатываются:**
-- Убедитесь, что файл имеет расширение `.pdf` или `.PDF`
-- Проверьте лог на ошибки
-- Убедитесь, что сервис запущен: `launchctl list | grep pdfcompressor`
+**Files are not being processed:**
+- Ensure the file has a `.pdf` or `.PDF` extension
+- Check the log for errors
+- Verify the service is running: `launchctl list | grep pdfcompressor`
 
-## Требования
+## Requirements
 
 - macOS 10.14+
 - Homebrew
-- ~100MB для зависимостей (Ghostscript, fswatch)
+- ~100MB for dependencies (Ghostscript, fswatch)
