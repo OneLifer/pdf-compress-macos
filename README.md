@@ -119,6 +119,16 @@ rm -rf ~/Desktop/PDF-Input ~/Desktop/PDF-Output
 
 ## Troubleshooting
 
+**Homebrew installation requires terminal restart:**
+
+If the installer says Homebrew was installed but needs a shell restart:
+1. Close the terminal window
+2. Open a new terminal window
+3. Run the installation command again:
+   ```bash
+   bash <(curl -fsSL https://raw.githubusercontent.com/OneLifer/pdf-compress-macos/main/install.sh)
+   ```
+
 **Service won't start:**
 ```bash
 # Check for errors

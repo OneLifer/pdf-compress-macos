@@ -10,6 +10,28 @@ echo ""
 if ! command -v brew &> /dev/null; then
     echo "❌ Homebrew not found. Installing..."
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+    # Try to load Homebrew into current session
+    if [ -f "/opt/homebrew/bin/brew" ]; then
+        # Apple Silicon
+        eval "$(/opt/homebrew/bin/brew shellenv)"
+    elif [ -f "/usr/local/bin/brew" ]; then
+        # Intel Mac
+        eval "$(/usr/local/bin/brew shellenv)"
+    fi
+
+    # Check if brew is now available
+    if ! command -v brew &> /dev/null; then
+        echo ""
+        echo "⚠️  Homebrew was installed but needs a shell restart to work."
+        echo "Please close this terminal window and run the installation command again:"
+        echo ""
+        echo "  bash <(curl -fsSL https://raw.githubusercontent.com/OneLifer/pdf-compress-macos/main/install.sh)"
+        echo ""
+        exit 1
+    fi
+
+    echo "✅ Homebrew installed and loaded"
 else
     echo "✅ Homebrew found"
 fi
